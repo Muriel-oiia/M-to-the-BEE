@@ -1,0 +1,235 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #222;
+    font-family: sans-serif;
+}
+
+#score {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    z-index: 50;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+}
+
+#game-container {
+    position: relative;
+    width: 800px;
+    height: 450px;
+    background-image: url('assets/bg.png');
+    background-size: cover;
+    background-position: center bottom;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-radius: 8px;
+}
+
+.game-object {
+    position: absolute;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* 蜜蜂在最上層，不會從其他物件圖層下穿過 */
+#bee {
+    left: 20px;
+    top: 185px;
+    margin-top: 0;
+    width: 80px;
+    z-index: 100;
+}
+
+.flower-wrap {
+    position: absolute;
+    z-index: 12;
+    width: 96px;
+    height: 96px;
+}
+
+#wrap-flower-pink {
+    left: 200px;
+    top: 55px;
+}
+
+#wrap-flower-pink #flower-pink {
+    left: 0;
+    top: 0;
+    width: 88px;
+    animation-delay: 0.2s;
+}
+
+#wrap-flower-red {
+    left: 380px;
+    top: 210px;
+    right: auto;
+}
+
+#wrap-flower-red #flower-red {
+    left: 0;
+    top: 0;
+    width: 92px;
+    animation-delay: 0.8s;
+}
+
+.flower-ok {
+    position: absolute;
+    left: 50%;
+    top: -50px;
+    width: 48px;
+    height: auto;
+    transform: translateX(-50%);
+    z-index: 14;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+/* 蜻蜓遠離左側蜜蜂起點 */
+#dragonfly {
+    left: 600px;
+    top: 70px;
+    width: 95px;
+    z-index: 11;
+    animation-delay: 0.5s;
+}
+
+#berry {
+    left: 280px;
+    bottom: 52px;
+    width: 58px;
+    z-index: 11;
+    animation-delay: 1s;
+}
+
+#garlic {
+    left: 620px;
+    bottom: 48px;
+    top: auto;
+    right: auto;
+    width: 72px;
+    z-index: 11;
+    animation-delay: 0.6s;
+}
+
+.pollination-success {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: #ffd6eb;
+    text-shadow:
+        0 0 8px #fff,
+        0 0 24px #ffb6de,
+        0 0 48px rgba(255, 182, 222, 0.9),
+        0 2px 0 #e8a4c8;
+    z-index: 110;
+    pointer-events: none;
+    animation: pollination-shine 1.2s ease-in-out infinite;
+}
+
+@keyframes pollination-shine {
+    0%, 100% {
+        filter: brightness(1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+        opacity: 1;
+    }
+    50% {
+        filter: brightness(1.25) drop-shadow(0 0 22px rgba(255, 255, 255, 1));
+        opacity: 0.92;
+    }
+}
+
+/* 方向鍵：統一在左下角；十字排列，上／左／右／下與圖示、操作一致 */
+#controls {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    display: grid;
+    grid-template-columns: 38px 38px 38px;
+    grid-template-rows: 38px 38px 38px;
+    gap: 4px;
+    align-items: center;
+    justify-items: center;
+    z-index: 40;
+    padding: 6px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+}
+
+#container-up {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#container-left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#container-right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+#container-down {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.control-arrow-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 6px;
+    transition: transform 0.1s;
+}
+
+.control-arrow-container:hover {
+    transform: scale(1.06);
+}
+
+.control-arrow-container:active {
+    transform: scale(0.94);
+}
+
+.control-arrow {
+    width: 34px;
+    height: 34px;
+    display: block;
+}
+
+/* arrow.png 預設朝左：上+90°、下-90°、左0°、右180°，與按鍵方向一致 */
+#arrow-up {
+    transform: rotate(90deg);
+}
+
+#arrow-down {
+    transform: rotate(-90deg);
+}
+
+#arrow-left {
+    transform: rotate(0deg);
+}
+
+#arrow-right {
+    transform: rotate(180deg);
+}

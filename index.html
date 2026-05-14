@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蜜蜂授粉小遊戲</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="score" aria-live="polite">分數：0</div>
+        <!-- 遊戲物件 -->
+        <img src="assets/bee.png" id="bee" class="game-object" alt="蜜蜂">
+        <div id="wrap-flower-pink" class="flower-wrap">
+            <img src="assets/flower1.png" id="flower-pink" class="game-object" alt="粉紅花">
+            <img src="assets/ok.png" id="ok-pink" class="flower-ok" alt="" width="48" height="48" hidden>
+        </div>
+        <div id="wrap-flower-red" class="flower-wrap">
+            <img src="assets/Flower-4.png" id="flower-red" class="game-object" alt="紅花">
+            <img src="assets/ok.png" id="ok-red" class="flower-ok" alt="" width="48" height="48" hidden>
+        </div>
+        <img src="assets/dragonfly.png" id="dragonfly" class="game-object" alt="蜻蜓">
+        <img src="assets/berry.png" id="berry" class="game-object" alt="草莓">
+        <img src="assets/garlic.png" id="garlic" class="game-object" alt="蔥">
+
+        <div id="pollination-success" class="pollination-success" hidden aria-live="polite">授粉成功</div>
+
+        <!-- 方向鍵：左下角小區塊；十字排列，圖示與方向一致 -->
+        <div id="controls">
+            <div class="control-arrow-container" id="container-up">
+                <img src="assets/arrow.png" id="arrow-up" class="control-arrow" alt="上">
+            </div>
+            <div class="control-arrow-container" id="container-left">
+                <img src="assets/arrow.png" id="arrow-left" class="control-arrow" alt="左">
+            </div>
+            <div class="control-arrow-container" id="container-right">
+                <img src="assets/arrow.png" id="arrow-right" class="control-arrow" alt="右">
+            </div>
+            <div class="control-arrow-container" id="container-down">
+                <img src="assets/arrow.png" id="arrow-down" class="control-arrow" alt="下">
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
